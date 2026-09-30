@@ -1,0 +1,11 @@
+# Normalize text files to LF in the repository and working tree.
+* text=auto eol=lf
+
+# Binary assets: never touch line endings.
+*.pdf binary
+*.png binary
+*.ico binary
+*.xlsx binary
+# Preserve upstream notice bytes, including original whitespace.
+packaging/licenses/*.txt -text -whitespace
+packaging/licenses/*.terms -text -whitespace

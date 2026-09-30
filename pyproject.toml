@@ -1,0 +1,93 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pdf-data-converter"
+dynamic = ["version"]
+description = "Desktop app that turns PDF tables into clean Excel or CSV data. Fully offline."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+authors = [{ name = "CUFFCL" }]
+keywords = ["pdf", "excel", "csv", "tables", "extraction", "desktop"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Win32 (MS Windows)",
+    "Environment :: X11 Applications",
+    "Intended Audience :: End Users/Desktop",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Office/Business",
+]
+dependencies = [
+    "customtkinter>=5.2.2",
+    "tkinterdnd2>=0.4",
+    "pdfplumber>=0.11",
+    "openpyxl>=3.1",
+    "platformdirs>=4.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/CUFFCL/pdf-data-converter"
+Issues = "https://github.com/CUFFCL/pdf-data-converter/issues"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+    "mypy>=1.10",
+    "types-openpyxl",
+    "reportlab>=4.0",
+]
+build = ["pyinstaller>=6.0"]
+
+[project.gui-scripts]
+pdf-data-converter = "pdf_data_converter.app:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "pdf_data_converter.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+# ----------------------------------------------------------------- pytest
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+addopts = "-ra --strict-markers"
+faulthandler_timeout = 120  # dump all thread stacks if a test ever hangs
+markers = ["gui: needs a graphical display (skipped automatically when unavailable)"]
+
+# ----------------------------------------------------------------- ruff
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "B", "UP", "SIM", "C4", "PIE", "RET", "PTH", "BLE", "S", "RUF"]
+# UI copy deliberately uses real typography (…, –, •, ×, ✓).
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S301", "S311"]
+"scripts/**" = ["T201"]
+
+# ----------------------------------------------------------------- mypy
+[tool.mypy]
+python_version = "3.12"
+files = ["src"]
+disallow_untyped_defs = true
+check_untyped_defs = true
+no_implicit_optional = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+warn_return_any = true
+
+[[tool.mypy.overrides]]
+module = ["pdfplumber.*", "pdfminer.*", "customtkinter.*", "tkinterdnd2.*", "reportlab.*"]
+ignore_missing_imports = true

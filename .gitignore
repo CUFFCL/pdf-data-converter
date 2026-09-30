@@ -1,0 +1,73 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+*.spec.bak
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Tooling caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Application output (never commit logs or user exports)
+logs/
+*.log
+*.partial
+*_export/
+exports/
+
+# Local sample outputs
+examples/output/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local dev profile used by the "App (dev profile + samples)" run configuration
+.dev-home/
+
+# Other virtual environments (e.g. a python.org-based .venv-org)
+.venv-*/
+
+# Secrets and local environment files — never commit
+.env
+.env.*
+*.env
+*.pem
+*.key
+*.pfx
+*.p12
+credentials*.json
+secrets*.*
+
+# Personal documents and exported data: never commit real PDFs or spreadsheets.
+# Only the synthetic, generated samples in examples/ are allowed.
+*.pdf
+!examples/*.pdf
+*.xlsx
+*.xls
+*.csv
+*.xlsm
+
+# Debug dumps / temporary screenshots
+*.dmp
+*.prof
+screenshot-*.png
+tmp/
+temp/
+
+# Personal IDE run configurations (kept locally, not published)
+.run/
