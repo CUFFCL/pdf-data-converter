@@ -2,11 +2,10 @@
 
 **Turn PDF tables into clean Excel or CSV data — fully offline.**
 
-![Python](https://img.shields.io/badge/python-3.12%20%7C%203.13-blue)
+![Python](https://img.shields.io/badge/python-3.12%20%7C%203.13%20%7C%203.14-blue)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 ![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey)
-<!-- CI badge (shows real status once the workflow has run on GitHub):
-[![CI](https://github.com/CUFFCL/pdf-data-converter/actions/workflows/ci.yml/badge.svg)](https://github.com/CUFFCL/pdf-data-converter/actions/workflows/ci.yml) -->
+[![CI](https://github.com/CUFFCL/pdf-data-converter/actions/workflows/ci.yml/badge.svg)](https://github.com/CUFFCL/pdf-data-converter/actions/workflows/ci.yml)
 
 PDF Data Converter is a desktop application that finds the tables inside PDF
 documents (invoices, bank statements, reports, price lists…), lets you preview
