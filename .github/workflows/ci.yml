@@ -22,10 +22,11 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-      - name: Install
+      - name: Install pinned dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -e ".[dev]"
+          pip install -r requirements-dev.txt
+          pip install --no-deps -e .
       - name: Ruff (lint)
         run: ruff check src tests scripts main.py
       - name: Ruff (format)
@@ -34,7 +35,7 @@ jobs:
         run: mypy
 
   test:
-    name: Tests (${{ matrix.os }}, Python ${{ matrix.python-version }})
+    name: Tests (${{ matrix.os }}, Python ${{ matrix.python-version }}, ${{ matrix.deps }} deps)
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     strategy:
@@ -42,16 +43,28 @@ jobs:
       matrix:
         os: [windows-latest, ubuntu-latest]
         python-version: ["3.12", "3.13", "3.14"]
+        deps: [pinned]
+        include:
+          # Early warning: newest releases allowed by pyproject.toml.
+          - os: ubuntu-latest
+            python-version: "3.14"
+            deps: latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: ${{ matrix.python-version }}
           cache: pip
-      - name: Install
+      - name: Install dependencies
+        shell: bash
         run: |
           python -m pip install --upgrade pip
-          pip install -e ".[dev]"
+          if [ "${{ matrix.deps }}" = "latest" ]; then
+            pip install --upgrade -e ".[dev]"
+          else
+            pip install -r requirements-dev.txt
+            pip install --no-deps -e .
+          fi
       - name: Install a virtual display (Linux)
         if: runner.os == 'Linux'
         run: sudo apt-get update && sudo apt-get install -y xvfb
