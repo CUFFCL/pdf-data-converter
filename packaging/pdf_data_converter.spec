@@ -6,6 +6,7 @@
 #
 # Result: dist/PDFDataConverter.exe (single file, no console window).
 import shutil
+from importlib.metadata import PackageNotFoundError
 from pathlib import Path
 
 from PyInstaller.utils.hooks import collect_data_files, copy_metadata
@@ -28,12 +29,18 @@ datas = [
     ],
 ]
 # Installed package metadata includes each dependency's licence files.
+# Some entries are only pulled in on certain Python versions (typing_extensions,
+# for example); a package that is not installed is not bundled either, so its
+# notice is not needed.
 for _package in (
     "customtkinter", "darkdetect", "packaging", "typing_extensions", "tkinterdnd2",
     "pdfplumber", "pdfminer.six", "charset-normalizer", "cryptography", "pypdfium2",
     "pillow", "openpyxl", "et_xmlfile", "platformdirs",
 ):  # fmt: skip
-    datas += copy_metadata(_package)
+    try:
+        datas += copy_metadata(_package)
+    except PackageNotFoundError:
+        print(f"Skipping licence metadata for {_package}: not installed, so not bundled")
 
 a = Analysis(  # noqa: F821
     [str(ROOT / "main.py")],
