@@ -228,9 +228,14 @@ src/pdf_data_converter/
 ## Building a Windows executable
 
 ```bash
-pip install -e ".[build]"
+pip install -r requirements-build.txt
+pip install --no-deps -e .
 pyinstaller packaging/pdf_data_converter.spec --noconfirm
 ```
+
+The *Windows build* workflow does the same on GitHub: it runs for pull requests that
+touch packaging, can be started by hand, and for a `v*` tag it attaches the zipped
+executable and its SHA-256 checksum to a **draft** release for review.
 
 Output: `dist/PDFDataConverter.exe` — a single file with no console window.
 Distribute `dist/THIRD_PARTY_NOTICES/` alongside it for readable dependency notices.
