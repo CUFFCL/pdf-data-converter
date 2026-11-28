@@ -264,6 +264,9 @@ Issues and pull requests are welcome. Please:
 3. Run `pytest`, `ruff check`, `ruff format --check` and `mypy` before submitting.
 4. Never add network calls or telemetry.
 
+To report a security problem, see [SECURITY.md](SECURITY.md); please do not
+open a public issue for it.
+
 ## License
 
 **MIT License** — see [LICENSE](LICENSE). © 2026 CUFFCL.

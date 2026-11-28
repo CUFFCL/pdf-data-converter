@@ -1,0 +1,23 @@
+name: Feature request
+description: Suggest an improvement or a new capability.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What are you trying to do, and what gets in the way today?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Proposed solution
+      description: How would you like it to work? Mockups and example PDFs with dummy data help.
+  - type: checkboxes
+    id: offline
+    attributes:
+      label: Offline promise
+      options:
+        - label: This works without network access, uploads or telemetry.
+          required: true
