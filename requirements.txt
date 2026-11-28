@@ -7,4 +7,4 @@ pdfminer.six==20260107
 pypdfium2==5.15.2
 openpyxl==3.1.5
 platformdirs==4.12.2
-pillow==12.3.0
+pillow==13.0.0
