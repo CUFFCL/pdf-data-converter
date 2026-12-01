@@ -6,5 +6,5 @@ pdfplumber==0.11.10
 pdfminer.six==20260107
 pypdfium2==5.15.2
 openpyxl==3.1.5
-platformdirs==4.12.2
+platformdirs==4.14.9
 pillow==13.0.0
