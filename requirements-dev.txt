@@ -3,5 +3,5 @@
 pytest==9.2.0
 ruff==0.16.9
 mypy==2.4.1
-types-openpyxl==3.1.5.20260827
+types-openpyxl==3.1.5.20261122
 reportlab==5.1.1
